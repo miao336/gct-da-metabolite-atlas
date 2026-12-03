@@ -93,7 +93,7 @@ function network(list){
  }
  const box=el("div");box.className="graphbox";box.append(svg);
  const foot=el("div");foot.className="graphFoot";foot.append(el("span",t("Current page · Solid: recorded · Dashed: unrecorded","当前页 · 实线为已收录，虚线为未收录")));
- const exportBtn=el("button",t("Save SVG","保存 SVG"));exportBtn.onclick=()=>save(new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"}),"gct-da-network.svg");foot.append(exportBtn);$("content").append(box,foot);
+ const exportBtn=el("button",t("Save SVG","保存 SVG"));exportBtn.onclick=()=>save(new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"}),"DBGC-gat-network.svg");foot.append(exportBtn);$("content").append(box,foot);
 }
 function stats(){
  const box=el("div");box.className="statBox";const n=filtered.filter(r=>r.known).length;
@@ -114,7 +114,7 @@ function render(){
 $("csv").onclick=()=>{
  const quote=v=>'"'+String(v).replaceAll('"','""')+'"';
  const rows=[["Disease Name","MeSH ID","Metabolite Name","HMDB ID","Prediction score","Recorded in supplied data"],...filtered.map(r=>[...atlas.d[r.d],...atlas.m[r.m].slice(0,2),r.s,r.known?"Yes":"No"])];
- save(new Blob(["\uFEFF"+rows.map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),"gct-da-associations.csv");
+ save(new Blob(["\uFEFF"+rows.map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),"DBGC-gat-associations.csv");
 };
 for(const k of ["d","m"]){$(k).oninput=()=>choices(k);$("b"+k).onchange=e=>{if(e.target.value!==""){$(k).value=label(k,Number(e.target.value));$(k==="d"?"m":"d").value="";submit()}}}
 $("form").onsubmit=e=>{e.preventDefault();submit()};
