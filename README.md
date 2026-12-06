@@ -1,10 +1,10 @@
 # DBGC-gat Metabolite–Disease Atlas
 
-An English-only static query website with separate Main and SMDD datasets. Select a dataset in the header, then search diseases and metabolites by name or database ID. Results support ranking, network and score-distribution views, filters, and CSV export.
+An English-only static query website with separate Full benchmark and SMDD datasets. Select a dataset in the header, then search diseases and metabolites by name or database ID. Results support ranking, network and score-distribution views, filters, and CSV export.
 
 | Dataset | Diseases | Metabolites | Prediction scores | Known-association records |
 | --- | ---: | ---: | ---: | --- |
-| Main dataset | 265 | 2,315 | 613,475 | 4,763 supplied records |
+| Full benchmark dataset | 265 | 2,315 | 613,475 | 4,763 supplied records |
 | SMDD | 205 | 876 | 179,580 | Not supplied |
 
 SMDD scores are imported from `prediction_metabolite_disease_matrix.xlsx`. Metadata indices in `disease_metadata.csv` and `metabolite_metadata.csv` determine the matching matrix columns and rows. Column `disease_205` is excluded at the data owner's request. Float64 values preserve the supplied Excel scores. SMDD has no known-association label table, so its record status is displayed as “Not supplied”.

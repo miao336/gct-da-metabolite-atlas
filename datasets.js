@@ -1,2 +1,2 @@
 "use strict";
-window.DBGCDatasets = {main: {name: "Main dataset", data: atlas, encoded: encodedScores}};
+window.DBGCDatasets = {main: {name: "Full benchmark dataset", data: atlas, encoded: encodedScores}};
