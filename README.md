@@ -1,7 +1,14 @@
 # DBGC-gat Metabolite–Disease Atlas
 
-A static companion website for the DBGC-gat full benchmark dataset. It supports searching diseases and metabolites by name or database ID, ranking scored pairs, distinguishing recorded associations, viewing a network or score distribution, and exporting results.
+An English-only static query website with separate Main and SMDD datasets. Select a dataset in the header, then search diseases and metabolites by name or database ID. Results support ranking, network and score-distribution views, filters, and CSV export.
 
-The website includes 265 disease entries, 2,315 metabolite entries, 4,763 recorded associations, and 613,475 model scores.
+| Dataset | Diseases | Metabolites | Prediction scores | Known-association records |
+| --- | ---: | ---: | ---: | --- |
+| Main dataset | 265 | 2,315 | 613,475 | 4,763 supplied records |
+| SMDD | 205 | 876 | 179,580 | Not supplied |
 
-To open locally, open `index.html` in a browser. GitHub Pages can serve this repository from the root of the `main` branch.
+SMDD scores are imported from `prediction_metabolite_disease_matrix.xlsx`. Metadata indices in `disease_metadata.csv` and `metabolite_metadata.csv` determine the matching matrix columns and rows. Column `disease_205` is excluded at the data owner's request. Float64 values preserve the supplied Excel scores. SMDD has no known-association label table, so its record status is displayed as “Not supplied”.
+
+The two datasets have independent catalogs and scores. Changing the selector clears the prior query and filters. CSV and SVG exports include the selected dataset in their filenames, and CSV rows identify their dataset.
+
+To open locally, keep all files together and open `index.html` in a browser. GitHub Pages serves the root of the `main` branch. Direct links may use `#dataset=main` or `#dataset=smdd`.

@@ -1,8 +1,64 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DBGC-gat | Metabolite–Disease Atlas</title><link rel="stylesheet" href="style.css"><script defer src="entities.js"></script><script defer src="scores.js"></script><script defer src="atlas.js"></script></head>
-<body><header><div class="wrap bar"><a href="./index.html" class="brand"><span aria-hidden="true">◈</span> DBGC-gat</a><nav><a href="#search" data-t="Search|查询"></a><a href="#data" data-t="Dataset|数据说明"></a><button id="language" type="button">中文</button></nav></div></header>
-<main><section class="hero"><div class="wrap heroGrid"><div><h1 data-t="Metabolite–Disease Atlas|代谢物与疾病关联图谱"></h1><p data-t="Explore DBGC-gat predictions alongside recorded associations in the full benchmark dataset.|查询完整基准集中 DBGC-gat 的关联预测分数，并对照数据集已收录的关联。"></p></div><dl><div><dt data-t="Diseases|疾病"></dt><dd>265</dd></div><div><dt data-t="Metabolites|代谢物"></dt><dd>2,315</dd></div><div><dt data-t="Recorded pairs|已收录关联"></dt><dd>4,763</dd></div></dl></div></section>
-<div class="wrap"><section class="panel search" id="search"><h2 data-t="Association search|关联查询"></h2><form id="form"><label><span data-t="Disease|疾病"></span><input id="d" type="search" list="ds" autocomplete="off" placeholder="Disease name / MeSH ID"><datalist id="ds"></datalist></label><label><span data-t="Metabolite|代谢物"></span><input id="m" type="search" list="ms" autocomplete="off" placeholder="Metabolite name / HMDB ID"><datalist id="ms"></datalist></label><button class="primary" data-t="Search|查询"></button></form><div class="examples"><span data-t="Try|试试"></span><button data-d="Alzheimer's disease">Alzheimer's disease</button><button data-m="D-Glucose">D-Glucose</button><button data-d="Parkinson's disease" data-m="Dopamine">Parkinson's disease × Dopamine</button></div><details><summary data-t="Browse the full index|浏览完整名称目录"></summary><div class="browse"><label><span data-t="Browse diseases|浏览疾病"></span><select id="bd"></select></label><label><span data-t="Browse metabolites|浏览代谢物"></span><select id="bm"></select></label></div></details><div id="message" role="status"></div><div id="matches"></div></section>
-<section class="panel result" id="results" hidden><div class="resultTitle"><div><h2 id="query"></h2><span id="counts"></span></div><button id="csv" data-t="Export CSV|导出 CSV"></button></div>
-<div class="controls"><div class="tabs" role="group" aria-label="View"><button data-view="table" data-t="Table|结果表"></button><button data-view="graph" data-t="Network|关联图"></button><button data-view="stats" data-t="Analytics|统计"></button></div><div class="filter"><label><span data-t="Record|收录"></span> <select id="record"><option value="all" data-t="All|全部"></option><option value="yes" data-t="Recorded|已收录"></option><option value="no" data-t="Unrecorded|未收录"></option></select></label><label><span data-t="Min. score|最低分"></span> <input type="number" id="minimum" min="0" max="1" step="any" value="0"></label></div></div>
-<div id="content"></div><div id="pager"><button id="prev" data-t="Previous|上一页"></button><span id="pages"></span><button id="next" data-t="Next|下一页"></button></div></section>
-<section id="data"><h2 data-t="About the dataset|数据说明"></h2><p data-t="The full benchmark contains 613,475 scored metabolite–disease pairs. “Recorded” refers to a pair listed in the supplied association table. Higher model scores indicate stronger predicted associations. The manuscript describes the SM-D saliva dataset separately.|完整基准集含 613,475 个有预测分数的代谢物–疾病组合。“已收录”表示该组合出现在提供的已知关联表中。分数越高，表示模型预测的关联越强。论文另行研究了唾液专用数据集 SM-D。"></p><details><summary data-t="Model and data sources|模型与数据来源"></summary><p>DBGC-gat · pred_matrix_mean.xlsx · disease-metabolite-1.xlsx</p></details></section></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DBGC-gat | Metabolite–Disease Atlas</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="entities.js"></script>
+  <script defer src="scores.js"></script>
+  <script defer src="datasets.js"></script>
+  <script defer src="smdd-data.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a href="./index.html" class="brand"><span aria-hidden="true">◈</span> DBGC-gat</a>
+    <nav aria-label="Main navigation"><a href="#search">Search</a>
+      <label class="dataset-picker" for="dataset"><span>Dataset</span>
+        <select id="dataset"><option value="main">Main dataset</option><option value="smdd">SMDD</option></select>
+      </label>
+    </nav>
+  </div></header>
+  <main>
+    <section class="hero"><div class="wrap heroGrid">
+      <div><p class="dataset-name" id="dataset-name">Main dataset</p><h1>Metabolite–Disease Atlas</h1>
+        <p id="intro">Explore DBGC-gat predictions and recorded associations.</p></div>
+      <dl>
+        <div><dt>Diseases</dt><dd id="disease-count">265</dd></div>
+        <div><dt>Metabolites</dt><dd id="metabolite-count">2,315</dd></div>
+        <div><dt id="third-label">Recorded pairs</dt><dd id="third-count">4,763</dd></div>
+      </dl>
+    </div></section>
+    <div class="wrap workspace">
+      <section class="panel search" id="search">
+        <h2>Association search</h2>
+        <form id="form">
+          <label><span>Disease</span><input id="d" type="search" list="ds" autocomplete="off" placeholder="Disease name / MeSH ID"><datalist id="ds"></datalist></label>
+          <label><span>Metabolite</span><input id="m" type="search" list="ms" autocomplete="off" placeholder="Metabolite name / HMDB ID"><datalist id="ms"></datalist></label>
+          <button class="primary" type="submit">Search</button>
+        </form>
+        <div class="examples" aria-label="Example searches">
+          <div class="example-row"><span>Diseases</span><div id="disease-examples"></div></div>
+          <div class="example-row"><span>Metabolites</span><div id="metabolite-examples"></div></div>
+        </div>
+        <details><summary>Browse the full index</summary><div class="browse">
+          <label><span>Browse diseases</span><select id="bd"></select></label>
+          <label><span>Browse metabolites</span><select id="bm"></select></label>
+        </div></details>
+        <div id="message" role="status"></div><div id="matches"></div>
+      </section>
+      <section class="panel result" id="results" hidden>
+        <div class="resultTitle"><div><p class="result-dataset" id="result-dataset"></p><h2 id="query"></h2><span id="counts"></span></div><button id="csv">Export CSV</button></div>
+        <div class="controls">
+          <div class="tabs" role="group" aria-label="View"><button data-view="table">Table</button><button data-view="graph">Network</button><button data-view="stats">Analytics</button></div>
+          <div class="filter"><label id="record-filter">Record <select id="record"><option value="all">All</option><option value="yes">Recorded</option><option value="no">Unrecorded</option></select></label><label>Min. score <input type="number" id="minimum" min="0" max="1" step="any" value="0"></label></div>
+        </div>
+        <p id="record-note" class="record-note" hidden>Known-association records were not supplied for SMDD.</p>
+        <div id="content"></div>
+        <div id="pager"><button id="prev">Previous</button><span id="pages"></span><button id="next">Next</button></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
