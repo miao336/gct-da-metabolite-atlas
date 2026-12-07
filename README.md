@@ -1,5 +1,7 @@
 # DBGC-gat Metabolite–Disease Atlas
 
+SMDD is temporarily hidden from the query interface. Its data files are retained for restoration. Only the Full benchmark dataset is currently loaded.
+
 An English-only static query website with separate Full benchmark and SMDD datasets. Select a dataset in the header, then search diseases and metabolites by name or database ID. Results support ranking, network and score-distribution views, filters, and CSV export.
 
 | Dataset | Diseases | Metabolites | Prediction scores | Known-association records |
