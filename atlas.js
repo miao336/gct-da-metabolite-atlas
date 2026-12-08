@@ -217,7 +217,7 @@ function selectDataset(key) {
   $("third-label").textContent = known === null ? "Scored pairs" : "Recorded pairs";
   $("third-count").textContent = num(known === null ? sizes.d * sizes.m : known.size);
   $("intro").textContent = key === "main" ? "Explore DBGC-gat predictions and recorded associations in the full benchmark dataset." : "Explore DBGC-gat predictions for salivary metabolites and diseases in SMDD.";
-  $("record-filter").hidden = known === null; $("record-note").hidden = known !== null;
+  $("record-filter").hidden = known === null; $("record-note").hidden = key !== "smdd";
   $("record").value = "all"; $("minimum").value = "0";
   const first = examples("d", ["Alzheimer's disease", "Parkinson's disease", "Celiac disease", "Essential hypertension"]);
   examples("m", ["D-Glucose", "Dopamine", "1-Methylhistidine", "L-Alanine"]);

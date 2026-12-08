@@ -8,6 +8,7 @@
   <script defer src="entities.js"></script>
   <script defer src="scores.js"></script>
   <script defer src="datasets.js"></script>
+  <script defer src="smdd-data.js"></script>
   <script defer src="atlas.js"></script>
 </head>
 <body>
@@ -15,8 +16,9 @@
     <a href="./index.html" class="brand"><span aria-hidden="true">◈</span> DBGC-gat</a>
     <nav aria-label="Main navigation"><a href="#search">Search</a>
       <label class="dataset-picker" for="dataset"><span>Dataset</span>
-        <select id="dataset"><option value="main">Full benchmark dataset</option></select>
+        <select id="dataset"><option value="main">Full benchmark dataset</option><option value="smdd">SMDD</option></select>
       </label>
+      <a href="shared-metabolites.html">Shared metabolites across multiple diseases</a>
     </nav>
   </div></header>
   <main>
@@ -53,7 +55,7 @@
           <div class="tabs" role="group" aria-label="View"><button data-view="table">Table</button><button data-view="graph">Network</button><button data-view="stats">Analytics</button></div>
           <div class="filter"><label id="record-filter">Record <select id="record"><option value="all">All</option><option value="yes">Recorded</option><option value="no">Unrecorded</option></select></label><label>Min. score <input type="number" id="minimum" min="0" max="1" step="any" value="0"></label></div>
         </div>
-        <p id="record-note" class="record-note" hidden>Known-association records were not supplied for SMDD.</p>
+        <p id="record-note" class="record-note" hidden>Recorded indicates a value of 1 in the supplied SMDD association matrix.</p>
         <div id="content"></div>
         <div id="pager"><button id="prev">Previous</button><span id="pages"></span><button id="next">Next</button></div>
       </section>
