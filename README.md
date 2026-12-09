@@ -14,3 +14,5 @@ Shared metabolites across multiple diseases takes the top 15 scored metabolites 
 Open index.html with all assets in one directory, or host with GitHub Pages. shared-metabolites.html is the multi-disease analysis page.
 
 The supplied overview image appears between the study description and disease-selection controls. It opens at full size in a separate tab. Its supplied counts are distinguished from the dynamic current-score overlap calculation.
+
+2026-12-09 update: SMDD uses tensor (2).csv, keeping only disease columns that match the supplied association matrix by MeSH ID. The remaining 114 disease entries, 876 metabolites and 99,864 scores have complete 1/0 labels (2,103 recorded pairs); unsupported disease columns are omitted. Original matrix order is preserved within the retained entries. All eight shared-analysis diseases remain. No unknown record statuses are shown. Shared-page dataset badge is omitted, explanatory text is justified, and brand links carry the supplied tooltip.

@@ -13,7 +13,7 @@
 </head>
 <body>
   <header><div class="wrap bar">
-    <a href="./index.html" class="brand"><span aria-hidden="true">◈</span> DBGC-gat</a>
+    <a href="./index.html" class="brand" title="Query, visualize, download and analyze shared metabolites"><span aria-hidden="true">◈</span> DBGC-gat</a>
     <nav aria-label="Main navigation"><a href="#search">Search</a>
       <label class="dataset-picker" for="dataset"><span>Dataset</span>
         <select id="dataset"><option value="main">Full benchmark dataset</option><option value="smdd">SMDD</option></select>
@@ -55,7 +55,7 @@
           <div class="tabs" role="group" aria-label="View"><button data-view="table">Table</button><button data-view="graph">Network</button><button data-view="stats">Analytics</button></div>
           <div class="filter"><label id="record-filter">Record <select id="record"><option value="all">All</option><option value="yes">Recorded</option><option value="no">Unrecorded</option></select></label><label>Min. score <input type="number" id="minimum" min="0" max="1" step="any" value="0"></label></div>
         </div>
-        <p id="record-note" class="record-note" hidden>Recorded indicates a value of 1 in the supplied SMDD association matrix.</p>
+        <p id="record-note" class="record-note" hidden>Recorded and Unrecorded correspond to values 1 and 0 in the supplied association matrix.</p>
         <div id="content"></div>
         <div id="pager"><button id="prev">Previous</button><span id="pages"></span><button id="next">Next</button></div>
       </section>

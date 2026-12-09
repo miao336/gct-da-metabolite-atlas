@@ -46,7 +46,7 @@ function submit() {
     current = {d, m};
     datasetRows = [];
     for (let i = d ?? 0; i < (d === null ? sizes.d : d + 1); i++) for (let j = m ?? 0; j < (m === null ? sizes.m : m + 1); j++)
-      datasetRows.push({d: i, m: j, s: score(i, j), known: known === null ? null : known.has(i * sizes.m + j)});
+      datasetRows.push({d: i, m: j, s: score(i, j), known: known === null || (data.labelCoverage && !data.labelCoverage.includes(i)) ? null : known.has(i * sizes.m + j)});
     datasetRows.sort((a, b) => b.s - a.s || a.d - b.d || a.m - b.m);
     $("record").value = "all";
     $("minimum").value = "0";
@@ -142,7 +142,7 @@ function network(list) {
   }
   const box = el("div"); box.className = "graphbox"; box.append(svg);
   const foot = el("div"); foot.className = "graphFoot";
-  foot.append(el("span", known === null ? "Current page · Predicted associations" : "Current page · Solid: recorded · Dashed: unrecorded"));
+  foot.append(el("span", known === null ? "Current page · Predicted associations" : "Current page · Green: recorded · Dashed: unrecorded"));
   const exportBtn = el("button", "Save SVG");
   exportBtn.onclick = () => save(new Blob([new XMLSerializer().serializeToString(svg)], {type: "image/svg+xml"}), "DBGC-gat-" + datasetKey + "-network.svg");
   foot.append(exportBtn); $("content").append(box, foot);
@@ -153,7 +153,7 @@ function stats() {
   box.append(el("h3", "Score distribution"));
   if (known !== null) {
     const n = filtered.filter(r => r.known).length;
-    box.append(el("p", num(n) + " Recorded · " + num(filtered.length - n) + " Unrecorded"));
+    box.append(el("p", num(n) + " Recorded · " + num(filtered.filter(r => r.known === false).length) + " Unrecorded"));
   } else box.append(el("p", num(filtered.length) + " scored associations"));
   const bins = [0, 0, 0, 0, 0];
   for (const r of filtered) bins[Math.min(4, Math.floor(r.s * 5))]++;
@@ -216,7 +216,7 @@ function selectDataset(key) {
   $("disease-count").textContent = num(sizes.d); $("metabolite-count").textContent = num(sizes.m);
   $("third-label").textContent = known === null ? "Scored pairs" : "Recorded pairs";
   $("third-count").textContent = num(known === null ? sizes.d * sizes.m : known.size);
-  $("intro").textContent = key === "main" ? "Explore DBGC-gat predictions and recorded associations in the full benchmark dataset." : "Explore DBGC-gat predictions for salivary metabolites and diseases in SMDD.";
+  $("intro").textContent = key === "main" ? "DBGC-gat method predicts metabolite-disease associations(MDAs) in the full benchmark dataset." : "DBGC-gat method predicts metabolite-disease associations(MDAs) in the SMDD dataset.";
   $("record-filter").hidden = known === null; $("record-note").hidden = key !== "smdd";
   $("record").value = "all"; $("minimum").value = "0";
   const first = examples("d", ["Alzheimer's disease", "Parkinson's disease", "Celiac disease", "Essential hypertension"]);
