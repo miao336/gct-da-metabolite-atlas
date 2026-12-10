@@ -16,3 +16,5 @@ Open index.html with all assets in one directory, or host with GitHub Pages. sha
 The supplied overview image appears between the study description and disease-selection controls. It opens at full size in a separate tab. Its supplied counts are distinguished from the dynamic current-score overlap calculation.
 
 2026-12-09 update: SMDD uses tensor (2).csv, keeping only disease columns that match the supplied association matrix by MeSH ID. The remaining 114 disease entries, 876 metabolites and 99,864 scores have complete 1/0 labels (2,103 recorded pairs); unsupported disease columns are omitted. Original matrix order is preserved within the retained entries. All eight shared-analysis diseases remain. No unknown record statuses are shown. Shared-page dataset badge is omitted, explanatory text is justified, and brand links carry the supplied tooltip.
+
+SMDD dataset totals are fixed authoritative statistics: 205 diseases, 876 metabolites and 3,076 associations. These totals are independent of the currently matched prediction catalog. This display-only correction preserves all current prediction scores and query data.

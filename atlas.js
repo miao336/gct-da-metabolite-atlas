@@ -213,9 +213,9 @@ function selectDataset(key) {
   current = null; datasetRows = []; filtered = []; view = "table"; page = 0;
   for (const k of ["d", "m"]) { $(k).value = ""; populate(k); }
   $("dataset").value = key; $("dataset-name").textContent = selected.name;
-  $("disease-count").textContent = num(sizes.d); $("metabolite-count").textContent = num(sizes.m);
+  $("disease-count").textContent = num(key === "smdd" ? 205 : sizes.d); $("metabolite-count").textContent = num(key === "smdd" ? 876 : sizes.m);
   $("third-label").textContent = known === null ? "Scored pairs" : "Recorded pairs";
-  $("third-count").textContent = num(known === null ? sizes.d * sizes.m : known.size);
+  $("third-count").textContent = num(key === "smdd" ? 3076 : known === null ? sizes.d * sizes.m : known.size);
   $("intro").textContent = key === "main" ? "DBGC-gat method predicts metabolite-disease associations(MDAs) in the full benchmark dataset." : "DBGC-gat method predicts metabolite-disease associations(MDAs) in the SMDD dataset.";
   $("record-filter").hidden = known === null; $("record-note").hidden = key !== "smdd";
   $("record").value = "all"; $("minimum").value = "0";
